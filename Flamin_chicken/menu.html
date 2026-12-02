@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flamin' Chicken Menu</title>
+    <style>
+        :root {
+            --charcoal: #17110f;
+            --black: #090807;
+            --ember: #d94a22;
+            --orange: #f28b32;
+            --cream: #f3e7d3;
+            --muted: #bda993;
+            --line: rgba(242, 139, 50, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--cream);
+            background:
+                radial-gradient(circle at 50% -10%, rgba(217, 74, 34, 0.18), transparent 29rem),
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px),
+                var(--black);
+            background-size: auto, 38px 38px, 38px 38px, auto;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 74px;
+            padding: 0 5%;
+            border-bottom: 1px solid var(--line);
+            background: rgba(9, 8, 7, 0.94);
+        }
+
+        .nav-brand {
+            color: var(--orange);
+            font-size: 23px;
+            font-weight: 900;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--orange); }
+
+        .nav-links .order-link {
+            padding: 12px 18px;
+            border: 1px solid var(--orange);
+            color: var(--orange);
+        }
+
+        .page {
+            width: min(1120px, calc(100% - 32px));
+            margin: 32px auto;
+        }
+
+        .menu {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(242, 139, 50, 0.34);
+            border-radius: 18px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.025), transparent 24%),
+                var(--charcoal);
+        }
+
+        .menu::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 7px;
+            background: linear-gradient(90deg, var(--ember), var(--orange), var(--ember));
+        }
+
+        .menu-header {
+            display: block;
+            padding: 38px 54px 28px;
+            text-align: center;
+        }
+
+        .brand {
+            margin: 0;
+            color: var(--orange);
+            font-size: clamp(46px, 7vw, 82px);
+            font-weight: 900;
+            line-height: 0.88;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+        }
+
+        .brand span {
+            display: block;
+            margin-top: 14px;
+            color: var(--cream);
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 7px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(220px, 0.75fr);
+            gap: 38px;
+            padding: 18px 54px 50px;
+        }
+
+        .section {
+            margin: 0 0 34px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 12px;
+            color: var(--orange);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--ember), transparent);
+        }
+
+        .menu-item {
+            padding: 13px 0 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .item-line {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .item-name {
+            min-width: 0;
+            font-size: clamp(16px, 2vw, 21px);
+            font-weight: 700;
+        }
+
+        .dots {
+            flex: 1;
+            min-width: 20px;
+            border-bottom: 1px dotted rgba(243, 231, 211, 0.32);
+        }
+
+        .price {
+            color: var(--orange);
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .description {
+            max-width: 520px;
+            margin: 5px 36px 0 0;
+            color: var(--muted);
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .side-panel {
+            position: relative;
+            align-self: start;
+            padding: 24px;
+            border: 1px solid rgba(242, 139, 50, 0.22);
+            border-radius: 12px;
+            background: rgba(7, 6, 5, 0.42);
+        }
+
+        .side-panel .section {
+            margin-bottom: 28px;
+        }
+
+        .side-panel .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .sauces {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sauce {
+            padding: 8px 10px;
+            border: 1px solid rgba(242, 139, 50, 0.28);
+            border-radius: 999px;
+            color: var(--cream);
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .free-note {
+            margin: -4px 0 12px;
+            color: var(--muted);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 760px) {
+            .nav {
+                min-height: 66px;
+                padding: 0 16px;
+            }
+
+            .nav-brand { font-size: 18px; }
+            .nav-links { gap: 12px; }
+            .nav-links a:not(.order-link) { display: none; }
+
+            .nav-links .order-link {
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+
+            .page {
+                width: min(100% - 20px, 1120px);
+                margin: 10px auto;
+            }
+
+            .menu-header {
+                padding: 26px 16px 20px;
+            }
+
+            .brand {
+                font-size: clamp(38px, 13vw, 58px);
+                letter-spacing: -3px;
+            }
+
+            .brand span {
+                letter-spacing: 4px;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                padding: 12px 20px 32px;
+            }
+
+            .side-panel {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand {
+                font-size: 38px;
+            }
+
+            .brand span {
+                font-size: 10px;
+            }
+
+            .content {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" aria-label="Main navigation">
+        <a class="nav-brand" href="Flamin_Chicken.html">Flamin' Chicken</a>
+        <div class="nav-links">
+            <a href="Flamin_Chicken.html">Home</a>
+            <a class="active" href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a class="order-link" href="menu.html">View Menu</a>
+        </div>
+    </nav>
+
+    <main class="page">
+        <section class="menu" aria-label="Flamin' Chicken menu">
+            <header class="menu-header">
+                <h1 class="brand">Flamin' Chicken<span>Spice It Up</span></h1>
+            </header>
+
+            <div class="content">
+                <div class="main-menu">
+                    <section class="section">
+                        <h2 class="section-heading">Main</h2>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Spicy Chicken Sandwich</span>
+                                <span class="dots"></span>
+                                <span class="price">$15.99</span>
+                            </div>
+                            <p class="description">Our signature crispy chicken layered with hot peppers and house sauce.</p>
+                        </article>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Buffalo Wings</span>
+                                <span class="dots"></span>
+                                <span class="price">$9.99</span>
+                            </div>
+                            <p class="description">Classic Buffalo wings tossed in a bold, tangy hot sauce.</p>
+                        </article>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Grilled Chicken with Peppers</span>
+                                <span class="dots"></span>
+                                <span class="price">$9.50</span>
+                            </div>
+                            <p class="description">Grilled chicken served with sizzling chilli peppers.</p>
+                        </article>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Chicken Kebabs</span>
+                                <span class="dots"></span>
+                                <span class="price">$6.99</span>
+                            </div>
+                            <p class="description">Flame-grilled chicken skewers seasoned with our smoky spice blend.</p>
+                        </article>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-heading">Sides</h2>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Fries</span>
+                                <span class="dots"></span>
+                                <span class="price">$4.99</span>
+                            </div>
+                            <p class="description">Golden-fried potato strips dusted with sea salt.</p>
+                        </article>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Chicken Nuggets</span>
+                                <span class="dots"></span>
+                                <span class="price">$4.50</span>
+                            </div>
+                            <p class="description">All-white-meat chicken bites with your choice of dipping sauce.</p>
+                        </article>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Tater Tots</span>
+                                <span class="dots"></span>
+                                <span class="price">$3.99</span>
+                            </div>
+                            <p class="description">Crunchy potato puffs fried to golden-brown perfection.</p>
+                        </article>
+                    </section>
+                </div>
+
+                <aside class="side-panel">
+                    <section class="section">
+                        <h2 class="section-heading">Drinks</h2>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Fountain Drinks</span>
+                                <span class="dots"></span>
+                                <span class="price">$2.50</span>
+                            </div>
+                            <p class="description">Choose from our selection of fountain favorites.</p>
+                        </article>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Lemonade</span>
+                                <span class="dots"></span>
+                                <span class="price">$1.99</span>
+                            </div>
+                            <p class="description">Freshly squeezed lemonade.</p>
+                        </article>
+
+                        <article class="menu-item">
+                            <div class="item-line">
+                                <span class="item-name">Water</span>
+                                <span class="dots"></span>
+                                <span class="price">$0.99</span>
+                            </div>
+                        </article>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-heading">Sauces</h2>
+                        <p class="free-note">Free with every meal</p>
+                        <div class="sauces">
+                            <span class="sauce">Smoky BBQ</span>
+                            <span class="sauce">Ketchup</span>
+                            <span class="sauce">Hot Sauce</span>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
